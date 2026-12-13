@@ -10,6 +10,13 @@ Future<void> applyAppImmersiveMode(bool enabled) async {
 
   if (Platform.isAndroid || Platform.isIOS) {
     if (enabled) {
+      SystemChrome.setSystemUIOverlayStyle(
+        const SystemUiOverlayStyle(
+          statusBarColor: Color(0x00000000),
+          systemNavigationBarColor: Color(0x00000000),
+          systemNavigationBarDividerColor: Color(0x00000000),
+        ),
+      );
       await SystemChrome.setEnabledSystemUIMode(
         SystemUiMode.immersiveSticky,
         overlays: [],
